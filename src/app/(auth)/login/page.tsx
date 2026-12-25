@@ -76,7 +76,7 @@ export default function LoginPage() {
             <label className="text-sm font-medium text-slate-700">Password</label>
             <Link
               href="/forgot-password"
-              className="text-xs font-medium text-blue-700 hover:underline"
+              className="text-xs font-medium text-emerald-700 hover:underline"
             >
               Forgot password?
             </Link>
@@ -102,19 +102,9 @@ export default function LoginPage() {
         </button>
       </form>
 
-      <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs text-slate-600">
-        <p className="font-semibold text-slate-800">Local demo accounts:</p>
-        <p className="mt-1">
-          Admin: <code className="font-mono text-slate-900">admin@salesandcommunication.local</code> / <code className="font-mono text-slate-900">Admin123!</code>
-        </p>
-        <p className="mt-0.5">
-          Customer: <code className="font-mono text-slate-900">priya@northstarlogistics.local</code> / <code className="font-mono text-slate-900">Customer123!</code>
-        </p>
-      </div>
-
       <p className="mt-6 text-center text-sm text-slate-600">
         New client?{" "}
-        <Link href="/register" className="font-semibold text-blue-700 hover:underline">
+        <Link href="/register" className="font-semibold text-emerald-700 hover:underline">
           Create an account
         </Link>
       </p>
