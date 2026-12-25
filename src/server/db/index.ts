@@ -24,7 +24,19 @@ async function initDatabase(): Promise<AppDatabase> {
   const databaseUrl = process.env.DATABASE_URL?.trim();
 
   if (databaseUrl) {
-    const pool = new Pool({ connectionString: databaseUrl });
+    const isRemote =
+      !/localhost|127\.0\.0\.1/i.test(databaseUrl) ||
+      /sslmode=require/i.test(databaseUrl);
+    // Strip sslmode query param so pg uses our explicit ssl config cleanly
+    const cleanUrl = databaseUrl
+      .replace(/([?&])sslmode=[^&]*&?/i, "$1")
+      .replace(/[?&]$/, "");
+
+    const pool = new Pool({
+      connectionString: cleanUrl,
+      max: 3,
+      ...(isRemote ? { ssl: { rejectUnauthorized: false } } : {}),
+    });
     dbState.pgPool = pool;
     dbState.dbMode = "postgres";
     const db = drizzlePg(pool, { schema });
@@ -60,6 +72,7 @@ async function initDatabase(): Promise<AppDatabase> {
 export async function getDb(): Promise<AppDatabase> {
   if (!dbState.dbPromise) {
     dbState.dbPromise = initDatabase().catch((err) => {
+      console.error("[DB INIT ERROR]", err);
       dbState.dbPromise = undefined;
       throw err;
     });
