@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-plus-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark light;
+  --sc-bg: #0b1326;
+  --sc-bg-deep: #060e20;
+  --sc-surface: #131b2e;
+  --sc-card: #171f33;
+  --sc-card-high: #222a3d;
+  --sc-border: #233146;
+  --sc-border-emerald: #274a41;
+  --sc-emerald: #10b981;
+  --sc-emerald-bright: #4edea3;
+  --sc-ink: #dae2fd;
+  --sc-ink-muted: #94a3b8;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--sc-bg);
+  color: var(--sc-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+}
+
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(78, 222, 163, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(78, 222, 163, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.bg-emerald-glow {
+  background-image:
+    radial-gradient(circle at 22% 18%, rgba(16, 185, 129, 0.18), transparent 45%),
+    radial-gradient(circle at 82% 28%, rgba(78, 222, 163, 0.12), transparent 42%);
+}
